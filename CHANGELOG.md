@@ -220,6 +220,14 @@ La versión vigente vive en `package.json` (fuente de verdad); ver `VERSION.md`.
   `logos-et-spes.cenfiss.net`.
 
 ### Fixed
+- Theme **0.3.11** (rama `feat/fse`), FSE sesión 9 contra producción
+  ([#83](https://github.com/refo44/demo-revistalogos/issues/83)): a 200 %
+  o en móvil, con el menú plegado, los cuatro enlaces del submenú
+  «Revista» recibían el foco del teclado sin verse. La regla móvil del
+  submenú pasa de `visibility: visible` a `inherit` y hereda el `hidden`
+  del contenedor. Y una URL escrita como texto en `/politicas/` ensanchaba
+  la página a 320 px: `.content-main` lleva `overflow-wrap: break-word`.
+  Los dos fallos están también en producción (theme 0.2.17).
 - Theme **0.3.10** (rama `feat/fse`): `REVISTALOGOS_THEME_VERSION` en
   `functions.php` se había quedado en 0.3.8 cuando `style.css` pasó a 0.3.9
   ([#146](https://github.com/refo44/demo-revistalogos/pull/146)). `main.css`

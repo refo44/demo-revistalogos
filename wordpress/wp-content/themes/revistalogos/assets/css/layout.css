@@ -314,6 +314,8 @@
 .content-main {
   min-width: 0;
   max-width: var(--reading-max-width);
+  /* Una URL escrita como texto no debe ensanchar la página a 320px. */
+  overflow-wrap: break-word;
 }
 
 .content-main--wide {
@@ -481,7 +483,9 @@
     border: 0;
     box-shadow: none;
     opacity: 1;
-    visibility: visible;
+    /* Hereda el hidden de .nav__container plegado: sus enlaces no reciben
+       foco mientras el menú está cerrado. */
+    visibility: inherit;
     transform: none;
   }
 
