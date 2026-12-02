@@ -5,8 +5,8 @@ current_work_unit: ""
 current_branch: ""
 last_verified_commit: "8ebc8ee"
 last_checkpoint_commit: "8ebc8ee"
-updated_at: "2026-11-19"
-next_action: "FSE sesión 9 (#83) cerrada en Docker en la rama feat/fse-session-9-visual-gate: sin regresiones de la conversión; aria-current del nav corregido en theme 0.3.8 (solo feat/fse; la línea clásica 0.2.x sigue sin él) y tabla de cobertura en Pass (local) salvo single-author. Siguiente: repetir la pasada en logos-et-spes.cenfiss.net (ADR 0024), que existe en cPanel desde el 2026-11-20 (#74), en noindex, con su Environment de GitHub desde el 2026-11-21 y una copia del contenido de producción y el primer despliegue del FSE (#84) desde el 2026-11-22, y #103 antes de fusionar feat/fse en main. v0.3.20 ya está live; no despachar desde una etiqueta anterior."
+updated_at: "2026-12-01"
+next_action: "FSE sesión 9 (#83) ejecutada contra producción el 2026-12-01 (rama feat/fse-session-9-production-parity, theme 0.3.11): mismas clases, landmarks y enlaces en 41 rutas; corregidos el foco oculto del submenú a 200 %, el desborde de /politicas/ a 320 px y los colores de botones y menú, que vuelven a los de producción. Abierto: Contact Form 7, WP Statistics y GoSMTP en el subdominio, y Managing Editor sin comprobar. Después, #103 en el subdominio antes de fusionar feat/fse en main. v0.3.20 ya está live; no despachar desde una etiqueta anterior."
 blocked: false
 ---
 
@@ -992,9 +992,21 @@ FSE remains deferred:
      en una fila propia, `Unverified`. Solo en `feat/fse`: la línea
      clásica (0.2.x en `main` y producción) sigue sin `aria-current`, y
      llevarlo allí es decisión del propietario.
-   - Siguiente: la pasada en el subdominio cuando tenga contenido y el
-     primer despliegue (#84; existe desde el 2026-11-20); después, #103
-     antes de fusionar `feat/fse` en `main`.
+   - **Sesión 9 contra producción EJECUTADA** (2026-12-01, rama
+     `feat/fse-session-9-production-parity`, decisión del propietario
+     del 2026-11-23 (#150): comparar `logos-et-spes.cenfiss.net` con
+     `logo-et-spes.cenfiss.net`, no con `static/`). 41 rutas a 1280 y
+     320 px, teclado y 200 %. Mismas clases, landmarks y enlaces. Theme
+     **0.3.11** corrige dos fallos que también tiene producción: el
+     submenú con foco oculto a 200 % y el desborde de `/politicas/` a
+     320 px. A petición del propietario, los colores vuelven a coincidir
+     con producción: los `<button>` primarios en azul primario y el ítem
+     actual del menú sin estilo propio (`aria-current` se mantiene).
+     Abierto: Contact Form 7, WP Statistics y GoSMTP ausentes en el
+     subdominio, y el rol Managing Editor sin comprobar.
+     Detalle en `docs/fase3-validation-matrix.md`.
+   - Siguiente: cerrar lo abierto de la sesión 9; después, #103 en el
+     subdominio antes de fusionar `feat/fse` en `main`.
 
 D12b (checks CI de seguridad/stylelint ligados al deploy) sigue pendiente
 de la auditoría (ADR 0012 §6). El workflow `test.yml` (PHPUnit unitario)
