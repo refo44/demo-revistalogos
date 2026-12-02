@@ -6,7 +6,7 @@ current_branch: ""
 last_verified_commit: "8ebc8ee"
 last_checkpoint_commit: "8ebc8ee"
 updated_at: "2026-12-01"
-next_action: "FSE sesión 9 (#83) ejecutada contra producción el 2026-12-01 (rama feat/fse-session-9-production-parity, theme 0.3.11): mismas clases, landmarks y enlaces en 41 rutas; corregidos el foco oculto del submenú a 200 % y el desborde de /politicas/ a 320 px. Abierto: color de <button class=btn--primary> (decisión del propietario), Contact Form 7, WP Statistics y GoSMTP en el subdominio, y Managing Editor sin comprobar. Después, #103 en el subdominio antes de fusionar feat/fse en main. v0.3.20 ya está live; no despachar desde una etiqueta anterior."
+next_action: "FSE sesión 9 (#83) ejecutada contra producción el 2026-12-01 (rama feat/fse-session-9-production-parity, theme 0.3.11): mismas clases, landmarks y enlaces en 41 rutas; corregidos el foco oculto del submenú a 200 %, el desborde de /politicas/ a 320 px y los colores de botones y menú, que vuelven a los de producción. Abierto: Contact Form 7, WP Statistics y GoSMTP en el subdominio, y Managing Editor sin comprobar. Después, #103 en el subdominio antes de fusionar feat/fse en main. v0.3.20 ya está live; no despachar desde una etiqueta anterior."
 blocked: false
 ---
 
@@ -999,9 +999,11 @@ FSE remains deferred:
      320 px, teclado y 200 %. Mismas clases, landmarks y enlaces. Theme
      **0.3.11** corrige dos fallos que también tiene producción: el
      submenú con foco oculto a 200 % y el desborde de `/politicas/` a
-     320 px. Abierto: el color de `<button class="btn--primary">`
-     (decisión del propietario), Contact Form 7, WP Statistics y GoSMTP
-     ausentes en el subdominio, y el rol Managing Editor sin comprobar.
+     320 px. A petición del propietario, los colores vuelven a coincidir
+     con producción: los `<button>` primarios en azul primario y el ítem
+     actual del menú sin estilo propio (`aria-current` se mantiene).
+     Abierto: Contact Form 7, WP Statistics y GoSMTP ausentes en el
+     subdominio, y el rol Managing Editor sin comprobar.
      Detalle en `docs/fase3-validation-matrix.md`.
    - Siguiente: cerrar lo abierto de la sesión 9; después, #103 en el
      subdominio antes de fusionar `feat/fse` en `main`.

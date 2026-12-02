@@ -178,26 +178,8 @@
   color: var(--color-primary);
 }
 
-.nav__link[aria-current="page"] {
-  color: var(--color-primary);
-  font-weight: var(--font-weight-semibold);
-  opacity: 1;
-}
-
-.nav__link[aria-current="page"]:visited {
-  color: var(--color-primary);
-  opacity: 1;
-}
-
-.nav__link[aria-current="page"]::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: var(--color-primary);
-}
+/* aria-current="page" se emite para lectores de pantalla, sin estilo propio:
+   el ítem actual se ve como en producción (theme 0.2.x). */
 
 .nav__submenu {
   position: absolute;
@@ -231,8 +213,7 @@
 }
 
 .nav__submenu a:hover,
-.nav__submenu a:focus-visible,
-.nav__submenu a[aria-current="page"] {
+.nav__submenu a:focus-visible {
   background-color: var(--color-bg-primary);
   color: var(--color-primary);
 }

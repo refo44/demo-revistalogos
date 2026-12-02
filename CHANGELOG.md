@@ -228,6 +228,15 @@ La versión vigente vive en `package.json` (fuente de verdad); ver `VERSION.md`.
   del contenedor. Y una URL escrita como texto en `/politicas/` ensanchaba
   la página a 320 px: `.content-main` lleva `overflow-wrap: break-word`.
   Los dos fallos están también en producción (theme 0.2.17).
+- Theme **0.3.11** (rama `feat/fse`): los colores del subdominio vuelven a
+  coincidir con producción, que es la referencia de la sesión 9 (#150).
+  «Botón principal» pinta solo los enlaces con forma de botón, como el CSS
+  adicional de producción. Los `<button>` (Buscar, Exportar todas las
+  citas) vuelven al azul primario, con su tono oscuro al pasar el ratón
+  (#144 los había pasado al verde azulado). El ítem actual del menú y del
+  submenú conserva `aria-current="page"`, pero sin color, negrita ni
+  subrayado propios (theme 0.3.8): se ve como en producción. El test WP de
+  #144 pasa a exigir este contrato.
 - Theme **0.3.10** (rama `feat/fse`): `REVISTALOGOS_THEME_VERSION` en
   `functions.php` se había quedado en 0.3.8 cuando `style.css` pasó a 0.3.9
   ([#146](https://github.com/refo44/demo-revistalogos/pull/146)). `main.css`

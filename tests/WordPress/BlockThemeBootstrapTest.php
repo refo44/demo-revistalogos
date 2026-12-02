@@ -86,31 +86,52 @@ class BlockThemeBootstrapTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Dado: los botones primario y PDF (#144).
-	 * Entonces: la paleta declara `button` y todos sus estados, hover
-	 * incluido, pintan fondo y borde con --color-button, así que Estilos →
-	 * Colores los mueve sin CSS adicional.
+	 * Dado: los botones primario y PDF (#144, sesión 9 contra producción).
+	 * Entonces: la paleta declara `button`; los enlaces con forma de botón
+	 * (`:link`, `:visited`, hover incluido) pintan fondo y borde con
+	 * --color-button, como el CSS adicional de producción, y Estilos →
+	 * Colores los mueve sin CSS adicional. Un `<button>` conserva el color
+	 * de producción: primario (o enlace en el PDF) y su tono oscuro al pasar.
 	 */
-	public function test_primary_and_pdf_buttons_use_the_button_palette_color() {
+	public function test_primary_and_pdf_buttons_match_production_colors() {
 		$palette = wp_get_global_settings( array( 'color', 'palette', 'theme' ) );
 		$slugs   = array_column( $palette, 'color', 'slug' );
 		$this->assertSame( '#037d85', $slugs['button'] ?? null );
 
 		$css = file_get_contents( get_template_directory() . '/assets/css/components.css' );
 		$css = preg_replace( '#/\*.*?\*/#s', '', $css );
-		preg_match_all( '/([^{}]*\.btn--(?:primary|pdf)\b[^{}]*)\{([^}]*)\}/', $css, $rules, PREG_SET_ORDER );
+		preg_match_all( '/([^{}]*\.btn--(primary|pdf)\b[^{}]*)\{([^}]*)\}/', $css, $rules, PREG_SET_ORDER );
 
-		$this->assertGreaterThanOrEqual( 6, count( $rules ) );
+		$expected_plain = array(
+			'primary' => array( 'var(--color-primary)', 'var(--color-primary-dark)' ),
+			'pdf'     => array( 'var(--color-link)', 'var(--color-link-hover)' ),
+		);
+		$seen = array();
 		foreach ( $rules as $rule ) {
 			$selector = trim( $rule[1] );
+			$name     = $rule[2];
+			if ( preg_match( '/:(link|visited)/', $selector ) ) {
+				foreach ( explode( ',', $selector ) as $part ) {
+					$this->assertMatchesRegularExpression( '/:(link|visited)/', $part, $selector . ' mezcla un <button> con los enlaces' );
+				}
+				$color          = 'var(--color-button)';
+				$seen['link'][] = $name;
+			} else {
+				$color                         = preg_match( '/:(hover|active)/', $selector ) ? $expected_plain[ $name ][1] : $expected_plain[ $name ][0];
+				$seen[ 'plain-' . $name ][] = $selector;
+			}
 			foreach ( array( 'background-color', 'border-color' ) as $property ) {
 				$this->assertMatchesRegularExpression(
-					'/' . $property . ':\s*var\(--color-button\);/',
-					$rule[2],
+					'/' . $property . ':\s*' . preg_quote( $color, '/' ) . ';/',
+					$rule[3],
 					$selector . ' → ' . $property
 				);
 			}
 		}
+
+		$this->assertEqualsCanonicalizing( array( 'primary', 'pdf' ), array_values( array_unique( $seen['link'] ?? array() ) ) );
+		$this->assertCount( 2, $seen['plain-primary'] ?? array() );
+		$this->assertCount( 2, $seen['plain-pdf'] ?? array() );
 	}
 
 	private function global_styles_css() {

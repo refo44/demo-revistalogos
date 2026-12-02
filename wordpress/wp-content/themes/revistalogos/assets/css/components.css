@@ -31,25 +31,30 @@
 }
 
 .btn--primary {
-  background-color: var(--color-button);
+  background-color: var(--color-primary);
   color: var(--color-text-inverse);
-  border-color: var(--color-button);
-}
-
-.btn--primary:link,
-.btn--primary:visited {
-  background-color: var(--color-button);
-  color: var(--color-text-inverse);
-  border-color: var(--color-button);
+  border-color: var(--color-primary);
 }
 
 .btn--primary:hover,
+.btn--primary:active {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* «Botón principal» pinta solo los enlaces con forma de botón, en todos sus
+   estados, como el CSS adicional de producción; un <button> conserva color-primary. */
+.btn--primary:link,
+.btn--primary:visited,
+.btn--primary:link:hover,
 .btn--primary:visited:hover,
-.btn--primary:active,
+.btn--primary:link:active,
 .btn--primary:visited:active {
   background-color: var(--color-button);
-  border-color: var(--color-button);
   color: var(--color-text-inverse);
+  border-color: var(--color-button);
   text-decoration: none;
 }
 
@@ -143,25 +148,30 @@
 }
 
 .btn--pdf {
-  background-color: var(--color-button);
+  background-color: var(--color-link);
   color: var(--color-text-inverse);
-  border-color: var(--color-button);
-}
-
-.btn--pdf:link,
-.btn--pdf:visited {
-  background-color: var(--color-button);
-  color: var(--color-text-inverse);
-  border-color: var(--color-button);
+  border-color: var(--color-link);
 }
 
 .btn--pdf:hover,
+.btn--pdf:active {
+  background-color: var(--color-link-hover);
+  border-color: var(--color-link-hover);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* «Botón principal» pinta solo los enlaces con forma de botón, en todos sus
+   estados, como el CSS adicional de producción; un <button> conserva color-link. */
+.btn--pdf:link,
+.btn--pdf:visited,
+.btn--pdf:link:hover,
 .btn--pdf:visited:hover,
-.btn--pdf:active,
+.btn--pdf:link:active,
 .btn--pdf:visited:active {
   background-color: var(--color-button);
-  border-color: var(--color-button);
   color: var(--color-text-inverse);
+  border-color: var(--color-button);
   text-decoration: none;
 }
 
