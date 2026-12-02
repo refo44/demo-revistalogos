@@ -96,6 +96,15 @@ La versión vigente vive en `package.json` (fuente de verdad); ver `VERSION.md`.
   ([#83](https://github.com/refo44/demo-revistalogos/issues/83)).
 
 ### Fixed
+- Theme **0.2.19**, hallazgos de la FSE sesión 9 contra producción
+  ([#83](https://github.com/refo44/demo-revistalogos/issues/83)): a 200 %
+  o en móvil, con el menú plegado, los cuatro enlaces del submenú
+  «Revista» recibían el foco del teclado sin verse. La regla móvil del
+  submenú pasa de `visibility: visible` a `inherit` y hereda el `hidden`
+  del contenedor. Y una URL escrita como texto en `/politicas/` ensanchaba
+  la página a 320 px: `.content-main` lleva `overflow-wrap: break-word`.
+  Las dos reglas pasan también a `static/`; se actualiza el `?v=` de
+  `layout.css`. Es el mismo arreglo que theme 0.3.11 en `feat/fse`.
 - Ficha del artículo a 320 px: «Cómo citar» ya no se sale de su recuadro
   (theme **0.2.18**). La cuadrícula de formatos pedía columnas de al
   menos 280 px en un hueco de 246, y la URL y el BibTeX no tenían por
